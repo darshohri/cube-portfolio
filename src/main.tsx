@@ -12,6 +12,8 @@ interface State {
   error: Error | null;
 }
 
+// Catches render errors anywhere in the app tree and shows a fallback
+// screen with the error details instead of a blank page.
 class ErrorBoundary extends Component<Props, State> {
   public state: State;
   public props: Props;
