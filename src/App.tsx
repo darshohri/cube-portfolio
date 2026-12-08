@@ -1,8 +1,20 @@
+/**
+ * App.tsx
+ *
+ * Single-page 3D portfolio. Renders the scroll-driven react-three-fiber
+ * scene (boot sequence, cyber cube grid, skill tooltips) with the like
+ * counter overlaid on top.
+ */
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ScrollControls, Scroll, useScroll, Environment, Float, Edges, ContactShadows } from '@react-three/drei';
 import { useRef, useMemo, useState, useEffect } from 'react';
 import * as THREE from 'three';
 
+/**
+ * Floating like button. Persists one like per visitor through a random
+ * device id in localStorage, syncing with the /api/like endpoint and
+ * rolling back optimistically on failure.
+ */
 function LikeCounter() {
   const [likes, setLikes] = useState<number | null>(null);
   const [isLiking, setIsLiking] = useState(false);
