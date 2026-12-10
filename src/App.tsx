@@ -9,6 +9,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ScrollControls, Scroll, useScroll, Environment, Float, Edges, ContactShadows } from '@react-three/drei';
 import { useRef, useMemo, useState, useEffect } from 'react';
 import * as THREE from 'three';
+import { Analytics } from '@vercel/analytics/react';
 
 /**
  * Floating like button. Persists one like per visitor through a random
@@ -549,6 +550,7 @@ export default function App() {
           </Scroll>
         </ScrollControls>
       </Canvas>
+      <Analytics />
     </div>
   );
 }
